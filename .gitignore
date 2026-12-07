@@ -1,0 +1,15 @@
+# 系统与临时垃圾
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# 本地备份包与参考原文归档（保留在本地，不推送至公开仓库）
+*.zip
+/01-原文归档/
+
+# 本机工具私密配置与凭据
+.claude/settings.local.json
+.env
+.env.*
+!.env.example

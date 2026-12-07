@@ -1,0 +1,42 @@
+# 隔离工作区与临时产物
+.worktrees/*
+!.worktrees/.gitkeep
+.work/
+*.tmp
+*.log
+.DS_Store
+
+# 敏感凭据与本地环境配置（严禁入库）
+# 只拦凭据文件的常见名字，不用“名字里带 token 就拦”的大网，免得把 tokenizer.py 这类正经文件挡在仓库外
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secret.*
+secrets.*
+token.*
+tokens.*
+password.*
+passwords.*
+credentials.*
+*账号*.txt
+*卡密*.txt
+*密钥*.txt
+*密码*.txt
+
+# 本机专用的工具设置（里面有本机绝对路径）
+.claude/settings.local.json
+
+# 大体积原始素材与参考产物（按项目实际调整，默认不进主仓库）
+03-参考资料与素材/原始素材/*
+!03-参考资料与素材/原始素材/.gitkeep
+05-交付与产物/实测与验收产物/*
+!05-交付与产物/实测与验收产物/.gitkeep
+
+# 历史归档与派单过程流水（按项目需要决定是否跟踪）
+06-派单与巡检/板子与单子/*
+!06-派单与巡检/板子与单子/.gitkeep
+09-归档/*
+!09-归档/.gitkeep
