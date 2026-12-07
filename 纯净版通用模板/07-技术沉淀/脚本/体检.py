@@ -5,7 +5,7 @@
   1. 入口文件、知识树、记忆索引里写到的路径，都真的存在
   2. 根目录的文档和 01～08 各目录里的文件，都挂在知识树上（记忆卡挂在 MEMORY.md 上）
   3. 规矩台账里每条“生效”的规矩：落点文件还在、关键词还在
-  4. 口令协议和速查表里的口令一一对得上
+  4. 口令协议里的口令没重名（如存在速查表，顺带核对一一对应）
   5. 任务总账没超过一页
   6. 用 git 的项目：.env 没进仓库，.env.example 没被忽略清单挡掉
   7. 配了 Claude 记忆目录的项目：它指的还是本项目的 08-记忆/
@@ -32,7 +32,7 @@ STATUS_MAX_LINES = 100
 PATH_ENDINGS = ('/', '.md', '.py', '.sh', '.json', '.txt', '.example', '.command')
 SKIP_NAMES = {'.gitkeep', '.DS_Store'}
 # 这几份是模板带来的通用文件，里面的尖括号是给写单的人看的样例，不算没填的占位
-GENERIC = {'口令协议.md', '大脑须知.md', '执行规矩.md', '提示词速查-一页通.md', '任务单模板.md'}
+GENERIC = {'口令协议.md', '大脑须知.md', '执行规矩.md', '任务单模板.md'}
 PLACEHOLDER = re.compile(r'<待补|<项目名称>|<例：')
 
 errors, notes = [], []
@@ -142,15 +142,25 @@ def check_ledger():
 
 
 def check_commands():
-    protocol, sheet = read('口令协议.md'), read('提示词速查-一页通.md')
-    if protocol is None or sheet is None:
+    protocol = read('口令协议.md')
+    if protocol is None:
         return
-    in_protocol = set(re.findall(r'^- \*\*([^*\n]+)\*\*', protocol, flags=re.M))
-    in_sheet = set(re.findall(r'^\| `([^`\n]+)` \|', sheet, flags=re.M))
-    for name in sorted(in_protocol - in_sheet):
-        errors.append(f'口令「{name}」口令协议里有、速查表里没有')
-    for name in sorted(in_sheet - in_protocol):
-        errors.append(f'口令「{name}」速查表里有、口令协议里没有')
+    names = re.findall(r'^- \*\*([^*\n]+)\*\*', protocol, flags=re.M)
+    in_protocol = set(names)
+    if len(names) != len(in_protocol):
+        seen = set()
+        for name in names:
+            if name in seen:
+                errors.append(f'口令协议里「{name}」重复出现')
+            seen.add(name)
+    sheet_path = next((p for p in (ROOT / '提示词速查-一页通.md', ROOT.parent / '提示词速查-一页通.md') if p.is_file()), None)
+    if sheet_path is not None:
+        sheet = nfc(sheet_path.read_text(encoding='utf-8'))
+        in_sheet = set(re.findall(r'^\| `([^`\n]+)` \|', sheet, flags=re.M))
+        for name in sorted(in_protocol - in_sheet):
+            errors.append(f'口令「{name}」口令协议里有、速查表里没有')
+        for name in sorted(in_sheet - in_protocol):
+            errors.append(f'口令「{name}」速查表里有、口令协议里没有')
     notes.append(f'口令：{len(in_protocol)} 条')
 
 

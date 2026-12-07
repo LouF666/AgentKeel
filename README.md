@@ -200,7 +200,6 @@ AgentKeel/
     ├── 大脑须知.md                          # Single authoritative orchestrator handbook
     ├── 执行规矩.md                          # Single authoritative worker guardrails
     ├── 口令协议.md                          # Abstract specs for all 42 commands
-    ├── 提示词速查-一页通.md                  # In-project cheat sheet mirror
     ├── 知识树.md                            # Knowledge index + Project Card (4 switches)
     ├── 现行标准.md                          # Current decisions & acceptance baseline
     ├── 规矩台账.md                          # Machine-verified rule ledger
